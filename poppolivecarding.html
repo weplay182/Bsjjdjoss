@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poppo Live Coin Shop - Premium Recharge Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Modern Design System Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --bg-dark: #0f0c1b;
+            --card-bg: #19142e;
+            --accent-gold: #ffcc00;
+            --neon-glow: #ffaa00;
+            --text-light: #ffffff;
+            --text-muted: #a39fbc;
+            --success-green: #00ff66;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- SCREEN 1: WELCOME HERO INTERFACE --- */
+        #welcome-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            background: radial-gradient(circle at center, #251249 0%, var(--bg-dark) 70%);
+            transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.5s ease;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #welcome-screen.hidden {
+            transform: translateY(-100vh);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .welcome-badge {
+            background: rgba(255, 204, 0, 0.1);
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.2);
+        }
+
+        .welcome-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff 30%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin-bottom: 40px;
+        }
+
+        .btn-started {
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #ff8800 100%);
+            color: #000000;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 16px 45px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 25px rgba(255, 170, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-started:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(255, 170, 0, 0.6);
+        }
+
+        /* --- SCREEN 2: MAIN COIN SHOP PORTAL --- */
+        #shop-screen {
+            display: none;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        #shop-screen.visible {
+            display: block;
+        }
+
+        /* Top Header Styling Like Big Brands */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+        }
+
+        .brand-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-logo span {
+            color: var(--accent-gold);
+        }
+
+        .live-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 255, 102, 0.08);
+            border: 1px solid var(--success-green);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--success-green);
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--success-green);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.6; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0.6; }
+        }
+
+        /* Shop Promotional Banner Area */
+        .shop-banner {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(rgba(15, 12, 27, 0.4), rgba(15, 12, 27, 0.9)), url('https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .shop-banner h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .shop-banner p {
+            color: var(--accent-gold);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* Account Verification Form Area */
+        .verification-panel {
+            background: linear-gradient(135deg, var(--card-bg) 0%, #20193a 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .panel-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel-title::before {
+            content: "1";
+            background: var(--accent-gold);
+            color: #000;
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .input-group {
+            display: flex;
+            max-width: 500px;
+            gap: 10px;
+        }
+
+        .user-input {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 14px 18px;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .user-input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 10px rgba(255, 204, 0, 0.1);
+        }
+
+        /* Core Catalog Layout Grid */
+        .section-headline {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-headline::before {
+            content: "2";
+            background: var(--accent-gold);
+            color: #000;
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .coin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* Luxury Store Dynamic Cards */
+        .coin-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            padding: 30px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .coin-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .coin-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 204, 0, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 204, 0, 0.05);
+        }
+
+        .coin-card:hover::before {
+            background: linear-gradient(90deg, var(--accent-gold), #ff8800);
+        }
+
+        /* Interactive Card Graphics */
+        .coin-icon-container {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: radial-gradient(circle, rgba(255,204,0,0.15) 0%, rgba(0,0,0,0) 70%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .coin-symbol {
+            font-size: 3rem;
+            filter: drop-shadow(0 4px 10px rgba(255,204,0,0.4));
+        }
+
+        .coin-val {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 5px;
+            letter-spacing: -0.5px;
+        }
+
+        .coin-label {
+            color: var(--accent-gold);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .price-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.06);
+            width: 80%;
+            margin: 0 auto 20px;
+        }
+
+        .price-tag {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .price-tag span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Action Buttons */
+        .btn-buy {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 12px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .coin-card:hover .btn-buy {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #ff8800 100%);
+            color: #000000;
+            border-color: transparent;
+            box-shadow: 0 5px 20px rgba(255, 170, 0, 0.3);
+            font-weight: 700;
+        }
+
+        .btn-buy:active {
+            transform: scale(0.98);
+        }
+
+        /* Hot Badge for Popular Tier */
+        .hot-tag {
+            position: absolute;
+            top: 15px;
+            right: -35px;
+            background: #ff3366;
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 35px;
+            transform: rotate(45deg);
+            box-shadow: 0 2px 10px rgba(245, 51, 102, 0.4);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Trust Footer Badges */
+        .trust-footer {
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 30px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive Design Rules */
+        @media (max-width: 768px) {
+            .welcome-title { font-size: 2rem; }
+            .input-group { flex-direction: column; }
+            .coin-grid { grid-template-columns: 1fr; }
+            header { flex-direction: column; gap: 15px; text-align: center; }
+            .shop-banner { height: auto; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="welcome-screen">
+        <div class="welcome-badge">Official Recharge System</div>
+        <h1 class="welcome-title">Welcome To The<br>Poppo Live Coin Shop</h1>
+        <p class="welcome-subtitle">Get instantaneous coin delivery securely verified across global live streaming accounts.</p>
+        <button class="btn-started" onclick="navigateToShop()">Get Started</button>
+    </div>
+
+    <div id="shop-screen">
+        <header>
+            <div class="brand-logo">POPPO LIVE <span>SHOP</span></div>
+            <div class="live-status">
+                <div class="status-dot"></div>
+                Live Voucher Agents Online
+            </div>
+        </header>
+
+        <div class="shop-banner">
+            <h2>Poppo Mega Store</h2>
+            <p>Select a bundle below, verify your Player ID, and pay instantly via Easypaisa or JazzCash.</p>
+        </div>
+
+        <div class="verification-panel">
+            <div class="panel-title">Enter Your Player Credentials</div>
+            <div class="input-group">
+                <input type="text" id="player-id" class="user-input" placeholder="Enter Poppo User ID (e.g., 8765432)" autocomplete="off">
+            </div>
+        </div>
+
+        <div class="section-headline">Select Coin Package</div>
+
+        <div class="coin-grid">
+            
+            <div class="coin-card">
+                <div class="coin-icon-container">
+                    <div class="coin-symbol">🪙</div>
+                </div>
+                <div class="coin-val">200K</div>
+                <div class="coin-label">Poppo Coins</div>
+                <div class="price-divider"></div>
+                <div class="price-tag"><span>RS.</span> 1,500</div>
+                <button class="btn-buy" onclick="checkoutProduct('200K Coins', '1500')">Buy Now</button>
+            </div>
+
+            <div class="coin-card">
+                <div class="coin-icon-container">
+                    <div class="coin-symbol">🪙</div>
+                </div>
+                <div class="coin-val">400K</div>
+                <div class="coin-label">Poppo Coins</div>
+                <div class="price-divider"></div>
+                <div class="price-tag"><span>RS.</span> 3,000</div>
+                <button class="btn-buy" onclick="checkoutProduct('400K Coins', '3000')">Buy Now</button>
+            </div>
+
+            <div class="coin-card">
+                <div class="hot-tag">Popular</div>
+                <div class="coin-icon-container">
+                    <div class="coin-symbol">✨🪙</div>
+                </div>
+                <div class="coin-val">600K</div>
+                <div class="coin-label">Poppo Coins</div>
+                <div class="price-divider"></div>
+                <div class="price-tag"><span>RS.</span> 4,400</div>
+                <button class="btn-buy" onclick="checkoutProduct('600K Coins', '4400')">Buy Now</button>
+            </div>
+
+            <div class="coin-card">
+                <div class="coin-icon-container">
+                    <div class="coin-symbol">👑🪙</div>
+                </div>
+                <div class="coin-val">1M</div>
+                <div class="coin-label">Poppo Coins</div>
+                <div class="price-divider"></div>
+                <div class="price-tag"><span>RS.</span> 7,000</div>
+                <button class="btn-buy" onclick="checkoutProduct('1M Coins', '7000')">Buy Now</button>
+            </div>
+
+            <div class="coin-card">
+                <div class="coin-icon-container">
+                    <div class="coin-symbol">💎🪙</div>
+                </div>
+                <div class="coin-val">2M</div>
+                <div class="coin-label">Poppo Coins</div>
+                <div class="price-divider"></div>
+                <div class="price-tag"><span>RS.</span> 14,000</div>
+                <button class="btn-buy" onclick="checkoutProduct('2M Coins', '14000')">Buy Now</button>
+            </div>
+
+        </div>
+
+        <footer class="trust-footer">
+            <p>© 2026 Poppo Live Coin Shop. Secured customer manual gateway transfer network.</p>
+        </footer>
+    </div>
+
+    <script>
+        function navigateToShop() {
+            const welcome = document.getElementById('welcome-screen');
+            const shop = document.getElementById('shop-screen');
+            
+            // Instantly transition visually without layout jumps
+            welcome.style.transform = 'translateY(-100vh)';
+            welcome.style.opacity = '0';
+            setTimeout(() => {
+                welcome.style.display = 'none';
+                shop.classList.add('visible');
+            }, 400);
+        }
+
+        function checkoutProduct(packageName, packagePrice) {
+            const supportPhone = "923278176073";
+            const inputField = document.getElementById('player-id');
+            const playerId = inputField.value.trim();
+
+            if (!playerId) {
+                alert("⚠️ Validation Error: Please input your Poppo User ID first at the top of the store catalog so your items transfer instantly!");
+                inputField.focus();
+                inputField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            const baseText = `🛒 *NEW POPPO LIVE ORDER*\n\n` +
+                             `👤 *User ID:* ${playerId}\n` +
+                             `📦 *Package:* ${packageName}\n` +
+                             `💰 *Price:* RS. ${packagePrice}\n\n` +
+                             `Please send me details to complete payment.`;
+
+            const formattedUrl = `https://wa.me/${supportPhone}?text=${encodeURIComponent(baseText)}`;
+            window.open(formattedUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
